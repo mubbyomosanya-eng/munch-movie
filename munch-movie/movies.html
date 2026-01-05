@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Movies - MunchMovie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-popcorn"></i>
+                <span>Munch</span>Movie
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="movies.html" class="active"><i class="fas fa-film"></i> Movies</a>
+                <a href="index.html#trending"><i class="fas fa-fire"></i> Trending</a>
+                <a href="download.html"><i class="fas fa-download"></i> Downloads</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="movies.html" class="active"><i class="fas fa-film"></i> Movies</a>
+        <a href="index.html#trending"><i class="fas fa-fire"></i> Trending</a>
+        <a href="download.html"><i class="fas fa-download"></i> Downloads</a>
+    </div>
+
+    <!-- Movies Header -->
+    <section class="hero" style="padding: 80px 0; margin-top: 0; padding-top: 150px; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), #0a0a0f;">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Browse All Movies</h1>
+                <p>Discover thousands of movies across all genres</p>
+                <div class="search-container" style="max-width: 600px; margin: 30px auto;">
+                    <input type="text" id="searchInput" placeholder="Search movies..." style="width: 100%; padding: 15px 20px; border-radius: 50px; border: none; font-size: 16px;">
+                </div>
+                <div class="category-filters" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px;">
+                    <button onclick="app.setCategory('popular')" class="category-btn">Popular</button>
+                    <button onclick="app.setCategory('now_playing')" class="category-btn">Now Playing</button>
+                    <button onclick="app.setCategory('top_rated')" class="category-btn">Top Rated</button>
+                    <button onclick="app.setCategory('upcoming')" class="category-btn">Upcoming</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movies Grid -->
+    <section class="latest">
+        <div class="container">
+            <h2 id="current-category-title"><i class="fas fa-film"></i> Popular Movies</h2>
+            <div class="movies-grid" id="moviesGrid">
+                <!-- Movies will load here -->
+                <div class="loading">Loading movies...</div>
+            </div>
+            <div id="loadingMore" style="display: none; text-align: center; padding: 20px; color: #888;">
+                Loading more movies...
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-popcorn"></i> MunchMovie</h3>
+                    <p>Free HD movies streaming platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#" onclick="showDisclaimer()">Disclaimer</a>
+                    <a href="#" onclick="showDMCA()">DMCA</a>
+                    <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#" onclick="showContact()">Contact</a>
+                    <a href="#" onclick="showFAQ()">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MunchMovie. For educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Category button styling
+        const style = document.createElement('style');
+        style.textContent = `
+            .category-btn {
+                padding: 10px 20px;
+                background: rgba(255, 107, 53, 0.1);
+                color: #ff6b35;
+                border: 2px solid #ff6b35;
+                border-radius: 50px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.3s;
+            }
+            .category-btn:hover {
+                background: #ff6b35;
+                color: white;
+            }
+            .category-filters {
+                margin-top: 20px;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Update category title
+        window.app.setCategory = function(category) {
+            this.currentCategory = category;
+            this.currentPage = 1;
+            
+            const titles = {
+                'popular': 'Popular Movies',
+                'now_playing': 'Now Playing',
+                'top_rated': 'Top Rated Movies',
+                'upcoming': 'Upcoming Movies'
+            };
+            
+            document.getElementById('current-category-title').innerHTML = 
+                `<i class="fas fa-film"></i> ${titles[category] || 'Movies'}`;
+            
+            this.loadMoviesPage();
+        };
+    </script>
+</body>
+</html>

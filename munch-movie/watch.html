@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Movie - MunchMovie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .movie-details-container {
+            padding: 100px 0 50px;
+        }
+        
+        .movie-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60vh;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: brightness(0.3);
+        }
+        
+        .movie-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .movie-poster img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .movie-info-details h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #ff6b35;
+            font-style: italic;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .movie-meta-details {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .movie-meta-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .genres {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .genre {
+            background: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .overview {
+            margin-bottom: 30px;
+        }
+        
+        .overview h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #ff6b35;
+        }
+        
+        .overview p {
+            line-height: 1.8;
+            color: #ccc;
+        }
+        
+        .trailer {
+            margin-bottom: 30px;
+        }
+        
+        .trailer h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+        
+        .trailer-container {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .btn-watch-large {
+            background: #ff6b35;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn-watch-large:hover {
+            background: #ff5722;
+        }
+        
+        .btn-favorite {
+            background: transparent;
+            color: white;
+            padding: 15px 40px;
+            border: 2px solid #ff6b35;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-favorite:hover {
+            background: rgba(255, 107, 53, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .movie-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .movie-poster {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-popcorn"></i>
+                <span>Munch</span>Movie
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="movies.html"><i class="fas fa-film"></i> Movies</a>
+                <a href="index.html#trending"><i class="fas fa-fire"></i> Trending</a>
+                <a href="download.html"><i class="fas fa-download"></i> Downloads</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="movies.html"><i class="fas fa-film"></i> Movies</a>
+        <a href="index.html#trending"><i class="fas fa-fire"></i> Trending</a>
+        <a href="download.html"><i class="fas fa-download"></i> Downloads</a>
+    </div>
+
+    <!-- Movie Details -->
+    <main>
+        <div class="container">
+            <div id="movieDetails">
+                <!-- Movie details will load here -->
+                <div class="loading" style="padding: 100px 0; text-align: center;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 48px; margin-bottom: 20px;"></i>
+                    <p>Loading movie details...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-popcorn"></i> MunchMovie</h3>
+                    <p>Free HD movies streaming platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#" onclick="showDisclaimer()">Disclaimer</a>
+                    <a href="#" onclick="showDMCA()">DMCA</a>
+                    <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#" onclick="showContact()">Contact</a>
+                    <a href="#" onclick="showFAQ()">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MunchMovie. For educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Modal functions
+        function showDisclaimer() {
+            alert('This is a demo project for educational purposes only.');
+        }
+        
+        function showDMCA() {
+            alert('DMCA information will be displayed here.');
+        }
+        
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('show');
+                });
+            }
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.navbar') && !e.target.closest('.mobile-menu')) {
+                    mobileMenu.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

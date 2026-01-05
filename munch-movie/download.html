@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloads - MunchMovie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .downloads-section {
+            padding: 100px 0 50px;
+        }
+        
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .download-card {
+            background: #1a1a2e;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .download-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .download-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #ff5722;
+        }
+        
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-top: 30px;
+        }
+        
+        .features-list li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+        
+        .features-list li i {
+            color: #ff6b35;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-popcorn"></i>
+                <span>Munch</span>Movie
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="movies.html"><i class="fas fa-film"></i> Movies</a>
+                <a href="index.html#trending"><i class="fas fa-fire"></i> Trending</a>
+                <a href="download.html" class="active"><i class="fas fa-download"></i> Downloads</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="movies.html"><i class="fas fa-film"></i> Movies</a>
+        <a href="index.html#trending"><i class="fas fa-fire"></i> Trending</a>
+        <a href="download.html" class="active"><i class="fas fa-download"></i> Downloads</a>
+    </div>
+
+    <!-- Downloads Section -->
+    <section class="downloads-section">
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 20px;"><i class="fas fa-download"></i> Download MunchMovie</h1>
+            <p style="text-align: center; color: #ccc; max-width: 800px; margin: 0 auto 50px;">
+                Download our app for the best viewing experience. Available for multiple platforms.
+            </p>
+            
+            <div class="downloads-grid">
+                <!-- Android -->
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fab fa-android"></i>
+                    </div>
+                    <h3>Android App</h3>
+                    <p>Download the APK for Android devices (5.0+).</p>
+                    <a href="#" class="download-btn" onclick="downloadFile('android')">
+                        <i class="fas fa-download"></i> Download APK
+                    </a>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Offline viewing</li>
+                        <li><i class="fas fa-check"></i> Background downloads</li>
+                        <li><i class="fas fa-check"></i> Push notifications</li>
+                    </ul>
+                </div>
+                
+                <!-- Windows -->
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                    <h3>Windows PC</h3>
+                    <p>Desktop version for Windows 10/11.</p>
+                    <a href="#" class="download-btn" onclick="downloadFile('windows')">
+                        <i class="fas fa-download"></i> Download EXE
+                    </a>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> High-quality streaming</li>
+                        <li><i class="fas fa-check"></i> Multi-window support</li>
+                        <li><i class="fas fa-check"></i> Keyboard shortcuts</li>
+                    </ul>
+                </div>
+                
+                <!-- Web App -->
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Web Version</h3>
+                    <p>Use directly in your browser (PWA supported).</p>
+                    <a href="index.html" class="download-btn">
+                        <i class="fas fa-external-link-alt"></i> Open Web App
+                    </a>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> No installation needed</li>
+                        <li><i class="fas fa-check"></i> Cross-platform</li>
+                        <li><i class="fas fa-check"></i> Automatic updates</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Instructions -->
+            <div style="margin-top: 60px; background: rgba(255, 107, 53, 0.1); padding: 30px; border-radius: 10px;">
+                <h3 style="color: #ff6b35; margin-bottom: 20px;"><i class="fas fa-info-circle"></i> Installation Instructions</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div>
+                        <h4>For Android:</h4>
+                        <ol style="color: #ccc; padding-left: 20px;">
+                            <li>Download the APK file</li>
+                            <li>Enable "Install from unknown sources"</li>
+                            <li>Open the APK file to install</li>
+                            <li>Launch MunchMovie app</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4>For Windows:</h4>
+                        <ol style="color: #ccc; padding-left: 20px;">
+                            <li>Download the EXE installer</li>
+                            <li>Run the installer as administrator</li>
+                            <li>Follow installation wizard</li>
+                            <li>Launch from Start Menu</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-popcorn"></i> MunchMovie</h3>
+                    <p>Free HD movies streaming platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#" onclick="showDisclaimer()">Disclaimer</a>
+                    <a href="#" onclick="showDMCA()">DMCA</a>
+                    <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#" onclick="showContact()">Contact</a>
+                    <a href="#" onclick="showFAQ()">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MunchMovie. For educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function downloadFile(type) {
+            let message = '';
+            switch(type) {
+                case 'android':
+                    message = 'Android APK download will be available soon. For now, please use the web version.';
+                    break;
+                case 'windows':
+                    message = 'Windows installer will be available soon. For now, please use the web version.';
+                    break;
+                default:
+                    message = 'Download will be available soon.';
+            }
+            alert(message);
+            return false;
+        }
+        
+        function showDisclaimer() {
+            alert('This is a demo project for educational purposes only.');
+        }
+        
+        function showDMCA() {
+            alert('DMCA information will be displayed here.');
+        }
+        
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('show');
+                });
+            }
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.navbar') && !e.target.closest('.mobile-menu')) {
+                    mobileMenu.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

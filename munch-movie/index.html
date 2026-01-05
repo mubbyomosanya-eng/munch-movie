@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MunchMovie - Watch Free Movies HD</title>
+    <meta name="description" content="Watch free HD movies without registration. Download movies for offline viewing.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <meta name="theme-color" content="#0a0a0f">
+    <!-- Remove AdSense if not configured -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_AD_ID" crossorigin="anonymous"></script> -->
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-popcorn"></i>
+                <span>Munch</span>Movie
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="movies.html"><i class="fas fa-film"></i> Movies</a>
+                <a href="#trending"><i class="fas fa-fire"></i> Trending</a>
+                <a href="download.html"><i class="fas fa-download"></i> Downloads</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="movies.html"><i class="fas fa-film"></i> Movies</a>
+        <a href="#trending"><i class="fas fa-fire"></i> Trending</a>
+        <a href="download.html"><i class="fas fa-download"></i> Downloads</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Watch Free Movies in HD</h1>
+                <p class="subtitle">No Registration • No Payment</p>
+                <p>Stream thousands of movies and TV shows. Download for offline viewing.</p>
+                <div class="cta-buttons">
+                    <a href="#trending" class="btn-watch">
+                        <i class="fas fa-play"></i> Watch Free
+                    </a>
+                    <button class="btn-download-app" onclick="downloadApp()">
+                        <i class="fas fa-download"></i> Get App
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Movies -->
+    <section class="trending" id="trending">
+        <div class="container">
+            <h2><i class="fas fa-fire"></i> Trending Now</h2>
+            <div class="movies-grid" id="trendingMovies">
+                <!-- Movies will load here -->
+                <div class="loading">Loading movies...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Movies -->
+    <section class="latest">
+        <div class="container">
+            <h2><i class="fas fa-star"></i> Latest Releases</h2>
+            <div class="movies-grid" id="latestMovies">
+                <!-- Movies will load here -->
+                <div class="loading">Loading movies...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-popcorn"></i> MunchMovie</h3>
+                    <p>Free HD movies streaming platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#" onclick="showDisclaimer()">Disclaimer</a>
+                    <a href="#" onclick="showDMCA()">DMCA</a>
+                    <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#" onclick="showContact()">Contact</a>
+                    <a href="#" onclick="showFAQ()">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MunchMovie. For educational purposes only.</p>
+                <p class="disclaimer">Disclaimer: This is a demo project. We do not host any copyrighted content.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for various info -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize mobile menu
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('show');
+                });
+            }
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.navbar') && !e.target.closest('.mobile-menu')) {
+                    mobileMenu.classList.remove('show');
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('show');
+                });
+            });
+            
+            // Load movies
+            if (typeof loadHomeMovies === 'function') {
+                loadHomeMovies();
+            }
+            
+            // Modal functionality
+            const modal = document.getElementById('infoModal');
+            const closeBtn = document.querySelector('.close-modal');
+            
+            if (closeBtn) {
+                closeBtn.onclick = function() {
+                    modal.style.display = "none";
+                }
+            }
+            
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+        });
+        
+        // Helper functions
+        function showDisclaimer() {
+            document.getElementById('modalContent').innerHTML = `
+                <h3>Disclaimer</h3>
+                <p>This website is for demonstration and educational purposes only.</p>
+                <p>We do not host or distribute any copyrighted content.</p>
+                <p>All movie information is obtained from public APIs (TMDB).</p>
+            `;
+            document.getElementById('infoModal').style.display = "block";
+        }
+        
+        function downloadApp() {
+            alert('App download link will be available soon! For now, use the web version.');
+        }
+        
+        function showDMCA() {
+            document.getElementById('modalContent').innerHTML = `
+                <h3>DMCA Compliance</h3>
+                <p>This project respects intellectual property rights.</p>
+                <p>If you believe any content infringes your copyright, please contact us.</p>
+                <p>Email: dmca@munchmovie.demo</p>
+            `;
+            document.getElementById('infoModal').style.display = "block";
+        }
+    </script>
+</body>
+</html>
